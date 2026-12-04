@@ -243,6 +243,14 @@ dl {
   gap: clamp(2rem, 5vw, 5rem);
 }
 
+.hero-grid > *,
+.profile-grid > *,
+.inspector-grid > *,
+.audit-layout > *,
+.export-grid > * {
+  min-width: 0;
+}
+
 .hero-lede {
   max-width: 64ch;
   margin-bottom: 1.6rem;
@@ -1154,6 +1162,11 @@ progress::-moz-progress-bar {
     align-items: flex-start;
     flex-direction: column;
     padding: 0.8rem 0;
+  }
+
+  .header-inner nav {
+    align-self: stretch;
+    min-width: 0;
   }
 
   .nav-list {

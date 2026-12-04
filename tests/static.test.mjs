@@ -148,6 +148,17 @@ test('CSS includes visible focus, responsive, reduced-motion, and print support'
   assert.ok(css.includes('.skip-link:focus'));
 });
 
+test('mobile navigation is constrained to the small-screen header width', () => {
+  const mobileBlock = css.slice(css.indexOf('@media (max-width: 700px)'));
+  assert.match(mobileBlock, /\.header-inner nav\s*\{[^}]*align-self:\s*stretch/s);
+  assert.match(mobileBlock, /\.header-inner nav\s*\{[^}]*min-width:\s*0/s);
+  assert.match(mobileBlock, /\.nav-list\s*\{[^}]*overflow-x:\s*auto/s);
+});
+
+test('responsive grid children can shrink instead of forcing horizontal page overflow', () => {
+  assert.match(css, /\.hero-grid\s*>\s*\*,\s*\.profile-grid\s*>\s*\*,\s*\.inspector-grid\s*>\s*\*,\s*\.audit-layout\s*>\s*\*,\s*\.export-grid\s*>\s*\*\s*\{[^}]*min-width:\s*0/s);
+});
+
 test('project files contain no em dashes, en dashes, or emoji characters', () => {
   const dashPattern = /[\u2013\u2014]/;
   const emojiPattern = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
