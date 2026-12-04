@@ -91,6 +91,7 @@ export const SATURDAY_BIN_TEMPLATE = Object.freeze([
       label: 'Empty contents loose',
       mode: 'transform',
       targetStream: 'Recycle',
+      resultingState: 'clean',
       diversionFactor: 1.2,
       note: 'The contents are emptied loose into the cart so sorters can verify each item.'
     })
@@ -155,18 +156,19 @@ export function analyzeBin(bin, profileId = 'standard') {
   let co2eAvoidedKg = 0;
 
   const entries = bin.items.map((entry) => {
+    const removed = Boolean(entry.fixed && entry.correction && entry.correction.mode === 'remove');
+    const transformed = Boolean(entry.fixed && entry.correction && entry.correction.mode === 'transform');
+    const evaluatedState = transformed && entry.correction.resultingState ? entry.correction.resultingState : entry.state;
     const evaluation = evaluateItem(
       {
         itemId: entry.itemId,
         name: entry.displayName,
         material: entry.material,
-        state: entry.state
+        state: evaluatedState
       },
       profileId
     );
 
-    const removed = Boolean(entry.fixed && entry.correction && entry.correction.mode === 'remove');
-    const transformed = Boolean(entry.fixed && entry.correction && entry.correction.mode === 'transform');
     const countsInBin = !removed;
     const correctInBin = countsInBin && (transformed || evaluation.verdict === 'Recycle');
     const contaminantInBin = countsInBin && !correctInBin;

@@ -131,3 +131,13 @@ test('audit analysis is deterministic across repeated fresh bins', () => {
   const second = analyzeBin(createSaturdayBin(), 'standard');
   assert.deepEqual(serializeAuditAnalysis(first), serializeAuditAnalysis(second));
 });
+
+test('transformed bagged recyclables are evaluated as loose recyclable contents', () => {
+  const analysis = analyzeBin(correctItem(createSaturdayBin(), 'bagged-recyclables'), 'standard');
+  const bagged = analysis.entries.find((entry) => entry.id === 'bagged-recyclables');
+  assert.equal(bagged.transformed, true);
+  assert.equal(bagged.correctInBin, true);
+  assert.equal(bagged.contaminantInBin, false);
+  assert.equal(bagged.evaluation.verdict, 'Recycle');
+  assert.equal(bagged.evaluation.state, 'clean');
+});

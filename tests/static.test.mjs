@@ -250,3 +250,10 @@ test('every browser UI element id referenced by app.js exists in index.html', ()
     assert.ok(present.has(id), `missing element id ${id}`);
   }
 });
+
+test('application screens do not use eyebrow labels above headings', () => {
+  for (const file of [join(rootDir, 'index.html'), join(rootDir, 'styles.css'), join(rootDir, 'src', 'app.js')]) {
+    const text = readFileSync(file, 'utf8');
+    assert.equal(/eyebrow/i.test(text), false, `eyebrow label remains in ${file}`);
+  }
+});

@@ -257,15 +257,6 @@ dl {
   font-size: clamp(1.08rem, 1.7vw, 1.3rem);
 }
 
-.eyebrow {
-  margin-bottom: 0.7rem;
-  color: var(--primary);
-  font-size: 0.78rem;
-  font-weight: 900;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
 .hero-actions,
 .form-actions,
 .demo-actions,

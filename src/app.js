@@ -135,7 +135,6 @@ function renderProfileDetail() {
   const container = byId('profile-detail');
   clearElement(container);
 
-  container.append(makeElement('p', 'eyebrow', profile.badge));
   container.append(makeElement('h3', '', profile.name));
   container.append(makeElement('p', '', profile.summary));
 
