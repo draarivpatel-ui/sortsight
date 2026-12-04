@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#075b39">
+  <meta name="description" content="SortSight is a client-side household recycling contamination coach and bin-rule verifier with deterministic verdicts, audit exports, and an offline self-test battery.">
+  <meta property="og:title" content="SortSight - Household Recycling Contamination Coach">
+  <meta property="og:description" content="Inspect household items, reveal hidden bin contaminants, compare illustrative municipal rules, and export a SHA-256 checksummed audit brief entirely offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="./">
+  <meta property="og:image" content="./og-image.svg">
+  <meta property="og:image:alt" content="SortSight bin purity score moving from rejected to curbside ready">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SortSight - Household Recycling Contamination Coach">
+  <meta name="twitter:description" content="A zero-dependency offline web workbench for recycling decisions, contamination audits, and rule-profile comparisons.">
+  <meta name="twitter:image" content="./og-image.svg">
+  <meta name="twitter:image:alt" content="SortSight bin purity score moving from rejected to curbside ready">
+  <title>SortSight - Household Recycling Contamination Coach</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SortSight home">
+        <span class="brand-mark" aria-hidden="true">SS</span>
+        <span class="brand-text">SortSight</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#inspector">Inspector</a></li>
+          <li><a href="#demo">Judge demo</a></li>
+          <li><a href="#profiles">Rule profiles</a></li>
+          <li><a href="#exports">Exports</a></li>
+          <li><a href="#self-tests">Self-tests</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Offline-first household recycling intelligence</p>
+          <h1 id="hero-title">Know what contaminates the truck before the truck does.</h1>
+          <p class="hero-lede">SortSight turns confusing recycling rules into deterministic Recycle, Compost, Trash, and Drop-Off Hazard verdicts with plain-language reasons, contamination-risk scoring, and measurable bin purity.</p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <button class="button button-primary" id="hero-demo-button" type="button">Run 30-second judge demo</button>
+            <a class="button button-secondary" href="#inspector">Inspect an item</a>
+          </div>
+          <ul class="trust-list" aria-label="Product guarantees">
+            <li>100 percent client-side</li>
+            <li>Zero runtime dependencies</li>
+            <li>Works offline after file download</li>
+            <li>Exports include SHA-256 integrity checks</li>
+          </ul>
+        </div>
+        <div class="hero-panel" aria-label="Demonstration outcome preview">
+          <div class="purity-preview purity-preview-bad">
+            <span class="purity-preview-value">38%</span>
+            <span class="purity-preview-label">LOAD REJECTED</span>
+          </div>
+          <div class="preview-divider" aria-hidden="true">to</div>
+          <div class="purity-preview purity-preview-good">
+            <span class="purity-preview-value">100%</span>
+            <span class="purity-preview-label">CURBSIDE READY</span>
+          </div>
+          <p>One realistic household bin. Three hidden contaminants. Three one-click corrections.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profiles" aria-labelledby="profiles-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Municipal rule verifier</p>
+          <h2 id="profiles-title">See how the same item changes across rule profiles.</h2>
+          <p>Recycling is local. SortSight makes that visible without pretending one national rule exists.</p>
+        </div>
+
+        <div class="notice" role="note">
+          <strong>Illustrative reference profiles.</strong> These rules are examples for education and demonstration, not municipal advice. Always verify your local city, campus, or hauler guidelines before changing what you place in a bin.
+        </div>
+
+        <fieldset class="profile-picker" id="profile-picker">
+          <legend>Select an illustrative rule profile</legend>
+          <div class="profile-options">
+            <label class="profile-option">
+              <input type="radio" name="profile" value="standard" checked>
+              <span>
+                <strong>Standard Single-Stream MRF</strong>
+                <small>Paper, cardboard, metal, glass, cartons, and rigid #1, #2, #5 plastics</small>
+              </span>
+            </label>
+            <label class="profile-option">
+              <input type="radio" name="profile" value="strict-glass-excluded">
+              <span>
+                <strong>Strict Glass-Excluded Curbside</strong>
+                <small>No curbside glass, cartons, or plastic #5</small>
+              </span>
+            </label>
+            <label class="profile-option">
+              <input type="radio" name="profile" value="campus-zero-waste">
+              <span>
+                <strong>Campus or Dorm Zero-Waste</strong>
+                <small>Broad container recycling plus strong organics routing</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="profile-grid">
+          <article class="profile-detail" id="profile-detail" aria-live="polite"></article>
+          <article class="comparison-card" aria-labelledby="comparison-title">
+            <h3 id="comparison-title">Fast comparison</h3>
+            <div class="table-wrap">
+              <table id="profile-comparison">
+                <caption>Verdicts for four common items under each illustrative profile</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col">Standard</th>
+                    <th scope="col">Strict</th>
+                    <th scope="col">Campus</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="inspector" aria-labelledby="inspector-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Item inspector</p>
+          <h2 id="inspector-title">Inspect realistic household items or test a custom combination.</h2>
+          <p>Type to filter the catalog, select an item, then adjust material and contamination state for immediate deterministic feedback.</p>
+        </div>
+
+        <div class="inspector-grid">
+          <form class="inspector-form" id="inspector-form" aria-label="Household item inspector">
+            <div class="field">
+              <label for="item-search">Filter catalog</label>
+              <input id="item-search" name="item-search" type="search" autocomplete="off" placeholder="Try pizza, battery, bag, foam, paper">
+            </div>
+
+            <div class="field">
+              <label for="item-select">Household item</label>
+              <select id="item-select" name="item-select" size="8"></select>
+            </div>
+
+            <div class="field">
+              <label for="custom-name">Custom item label, optional</label>
+              <input id="custom-name" name="custom-name" type="text" maxlength="120" autocomplete="off" placeholder="Example: takeout container from dorm dinner">
+            </div>
+
+            <div class="field">
+              <label for="material-select">Material</label>
+              <select id="material-select" name="material-select"></select>
+            </div>
+
+            <div class="field">
+              <label for="state-select">Contamination state</label>
+              <select id="state-select" name="state-select"></select>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Evaluate item</button>
+              <button class="button button-quiet" id="reset-inspector" type="button">Reset</button>
+            </div>
+            <p class="form-note">Selecting a catalog item fills material and state. Editing either control lets you test custom combinations.</p>
+          </form>
+
+          <article class="verdict-card" id="verdict-card" aria-labelledby="verdict-heading" aria-live="polite">
+            <div class="verdict-card-header">
+              <p class="eyebrow">Deterministic verdict</p>
+              <h3 id="verdict-heading">Select an item</h3>
+              <span class="verdict-badge verdict-badge-neutral" id="verdict-badge">Waiting</span>
+            </div>
+            <div class="risk-block">
+              <div class="risk-line">
+                <span>Contamination risk</span>
+                <strong id="risk-value">Not scored</strong>
+              </div>
+              <meter id="risk-meter" min="0" max="100" low="30" high="60" optimum="10" value="0" aria-label="Contamination risk score">0</meter>
+              <p class="risk-caption">Risk means the estimated contamination danger if this item is placed in curbside recycling in its current state.</p>
+            </div>
+            <div id="verdict-details"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">One-click contamination audit</p>
+          <h2 id="demo-title">Saturday Morning Bin: 8 items, 3 hidden contaminants.</h2>
+          <p>The audit loads a realistic household cart, exposes what would reject the load, and lets you correct every contaminant with one click.</p>
+        </div>
+
+        <div class="demo-actions">
+          <button class="button button-primary" id="run-demo" type="button">Run 30-second judge demo</button>
+          <button class="button button-quiet" id="reset-demo" type="button">Reset audit</button>
+        </div>
+
+        <div class="audit-empty" id="audit-empty">
+          <h3>Ready when you are.</h3>
+          <p>Run the audit to load flattened cardboard, paper, cans, bottles, a greasy pizza box, tangled film, and a large bag of mixed recyclables.</p>
+        </div>
+
+        <div class="audit-layout is-hidden" id="audit-layout">
+          <article class="audit-items-card" aria-labelledby="audit-items-title">
+            <h3 id="audit-items-title">Bin contents</h3>
+            <p class="audit-instruction">Items marked as hidden contaminants include a one-click correction. Fixed items remain visible for traceability.</p>
+            <ul class="audit-items" id="audit-items"></ul>
+          </article>
+
+          <aside class="audit-metrics" aria-labelledby="audit-metrics-title">
+            <h3 id="audit-metrics-title">Live audit metrics</h3>
+            <div class="purity-block">
+              <div class="purity-line">
+                <span>Bin Purity Score</span>
+                <strong id="purity-number">0%</strong>
+              </div>
+              <progress id="purity-progress" max="100" value="0" aria-label="Bin purity score">0%</progress>
+              <p class="status-pill" id="purity-status">NOT RUN</p>
+            </div>
+            <dl class="metric-list">
+              <div>
+                <dt>Correctly sorted mass</dt>
+                <dd id="correct-mass">0 kg</dd>
+              </div>
+              <div>
+                <dt>Contaminant mass</dt>
+                <dd id="contaminant-mass">0 kg</dd>
+              </div>
+              <div>
+                <dt>Estimated landfill diversion</dt>
+                <dd id="diversion-metric">0 kg</dd>
+              </div>
+              <div>
+                <dt>Estimated avoided CO2e</dt>
+                <dd id="co2e-metric">0 kg</dd>
+              </div>
+            </dl>
+            <div class="audit-log-wrap">
+              <h4>Audit trail</h4>
+              <ol class="audit-log" id="audit-log"></ol>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="exports" aria-labelledby="exports-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Portable audit evidence</p>
+          <h2 id="exports-title">Export checksummed briefs and shareable bookmarks.</h2>
+          <p>JSON, CSV, and Markdown outputs are generated locally. CSV cells are protected against spreadsheet formula injection.</p>
+        </div>
+
+        <div class="export-grid">
+          <article class="export-card" aria-labelledby="export-actions-title">
+            <h3 id="export-actions-title">Audit brief</h3>
+            <p>Exports include the selected profile, current inspector verdict, Saturday Morning Bin state when available, and a SHA-256 integrity checksum.</p>
+            <div class="button-row">
+              <button class="button button-primary" id="download-json" type="button">Download JSON</button>
+              <button class="button button-secondary" id="download-csv" type="button">Download CSV</button>
+              <button class="button button-secondary" id="download-markdown" type="button">Download Markdown</button>
+            </div>
+            <div class="checksum-box">
+              <span>Current SHA-256 checksum</span>
+              <output id="checksum-output">Generate an export to calculate checksum</output>
+            </div>
+            <pre class="export-preview" id="export-preview" tabindex="0">Export preview appears here.</pre>
+          </article>
+
+          <article class="export-card" aria-labelledby="bookmark-title">
+            <h3 id="bookmark-title">Shareable offline bookmark</h3>
+            <p>The bookmark stores only rule-profile and UI state in the URL fragment. It is never sent to a server by this app.</p>
+            <button class="button button-primary" id="make-bookmark" type="button">Create bookmark link</button>
+            <div class="field share-field">
+              <label for="share-link">Shareable URL</label>
+              <textarea id="share-link" rows="4" readonly placeholder="Bookmark URL appears here"></textarea>
+            </div>
+            <p class="form-note">The checksum suffix detects accidental corruption or incomplete copying.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="self-tests" aria-labelledby="self-tests-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Trust but verify</p>
+          <h2 id="self-tests-title">Run the built-in deterministic self-test battery.</h2>
+          <p>The browser runs the same core checks as the Node test suite, including hash vectors, rule outcomes, audit math, CSV injection protection, and bookmark corruption detection.</p>
+        </div>
+        <div class="self-test-panel">
+          <button class="button button-primary" id="run-self-tests" type="button">Run self-test battery</button>
+          <p class="self-test-summary" id="self-test-summary" aria-live="polite">Self-tests have not run in this page yet.</p>
+          <ol class="self-test-results" id="self-test-results"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p><strong>SortSight</strong> is an educational demonstration for GenHacks. Verify local recycling and compost rules before acting.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

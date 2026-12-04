@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="SortSight social preview">
+  <rect width="1200" height="630" fill="#f4f7f3"/>
+  <circle cx="1040" cy="70" r="260" fill="#dff0e6"/>
+  <circle cx="120" cy="560" r="220" fill="#fff0d1"/>
+  <rect x="72" y="72" width="1056" height="486" rx="42" fill="#ffffff" stroke="#c4d3c8" stroke-width="4"/>
+  <rect x="124" y="124" width="88" height="88" rx="24" fill="#075b39"/>
+  <text x="168" y="181" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#ffffff">SS</text>
+  <text x="238" y="176" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="800" fill="#14211a">SortSight</text>
+  <text x="124" y="268" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#435348">Household recycling contamination coach</text>
+  <rect x="124" y="322" width="400" height="148" rx="24" fill="#f9dfdf" stroke="#a61b1b" stroke-width="4"/>
+  <text x="324" y="393" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="900" fill="#a61b1b">38%</text>
+  <text x="324" y="440" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#a61b1b">LOAD REJECTED</text>
+  <text x="600" y="412" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="800" fill="#435348">to</text>
+  <rect x="676" y="322" width="400" height="148" rx="24" fill="#ddf2e5" stroke="#0b633d" stroke-width="4"/>
+  <text x="876" y="393" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="900" fill="#0b633d">100%</text>
+  <text x="876" y="440" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#0b633d">CURBSIDE READY</text>
+  <text x="124" y="520" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#075b39">Offline-first deterministic audits with SHA-256 export integrity</text>
+</svg>

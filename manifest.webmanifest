@@ -1,0 +1,18 @@
+{
+  "name": "SortSight",
+  "short_name": "SortSight",
+  "description": "Client-side household recycling contamination coach and bin-rule verifier",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f3",
+  "theme_color": "#075b39",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
