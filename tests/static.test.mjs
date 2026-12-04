@@ -57,8 +57,12 @@ test('HTML has zero inline scripts, inline styles, and inline event handlers', (
   assert.equal(/\son[a-z]+\s*=/i.test(html), false);
 });
 
+// The only absolute URLs allowed in the page shell are the two first-party social preview image tags.
+const socialImageTags = /<meta (?:property="og:image"|name="twitter:image") content="https:\/\/aariv\.xyz\/sortsight\/docs\/preview-desktop\.png">/g;
+
 test('HTML has no external network asset or CDN reference', () => {
-  assert.equal(/(?:src|href|content)=["'](?:https?:)?\/\//i.test(html), false);
+  assert.equal((html.match(socialImageTags) || []).length, 2, 'social image tags must use the first-party preview PNG');
+  assert.equal(/(?:src|href|content)=["'](?:https?:)?\/\//i.test(html.replace(socialImageTags, '')), false);
   assert.equal(/cdn\.|unpkg|jsdelivr|googleapis|cloudflare/i.test(html), false);
 });
 
@@ -67,7 +71,6 @@ test('HTML references local shell assets that exist', () => {
   assert.ok(html.includes('src="./src/app.js"'));
   assert.ok(html.includes('href="./favicon.svg"'));
   assert.ok(html.includes('href="./manifest.webmanifest"'));
-  assert.ok(html.includes('content="./og-image.svg"'));
 });
 
 test('document language, viewport, title, description, and theme metadata are present', () => {

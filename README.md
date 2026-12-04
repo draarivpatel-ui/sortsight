@@ -85,7 +85,7 @@ The suite covers:
 
 ## Deployment note for social metadata
 
-Open Graph and Twitter Card tags are present and point to local relative assets so the project remains fully offline. If the app is deployed publicly, replace the relative `og:url`, `og:image`, and `twitter:image` values with the final absolute deployment URLs.
+Open Graph and Twitter Card tags are present. The `og:image` and `twitter:image` values are absolute URLs for the first-party desktop preview, `https://aariv.xyz/sortsight/docs/preview-desktop.png`, because social crawlers cannot resolve a relative image path. The application itself still loads every asset from local relative files and remains fully offline. The relative `og:url` value can be replaced with the final absolute deployment URL.
 
 ## Municipal rule honesty
 
