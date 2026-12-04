@@ -43,11 +43,11 @@ test('HTML declares a strict offline Content-Security-Policy', () => {
     "worker-src 'self'",
     "object-src 'none'",
     "base-uri 'none'",
-    "form-action 'none'",
-    "frame-ancestors 'none'"
+    "form-action 'none'"
   ]) {
     assert.ok(html.includes(directive), `missing CSP directive ${directive}`);
   }
+  assert.equal(html.includes('frame-ancestors'), false, 'frame-ancestors is ignored in meta CSP and triggers a browser console error');
 });
 
 test('HTML has zero inline scripts, inline styles, and inline event handlers', () => {
@@ -148,21 +148,23 @@ test('CSS includes visible focus, responsive, reduced-motion, and print support'
   assert.ok(css.includes('.skip-link:focus'));
 });
 
-test('mobile navigation is constrained to the small-screen header width', () => {
+test('mobile navigation wraps within the small-screen header width', () => {
   const mobileBlock = css.slice(css.indexOf('@media (max-width: 700px)'));
   assert.match(mobileBlock, /\.header-inner nav\s*\{[^}]*align-self:\s*stretch/s);
   assert.match(mobileBlock, /\.header-inner nav\s*\{[^}]*min-width:\s*0/s);
-  assert.match(mobileBlock, /\.nav-list\s*\{[^}]*overflow-x:\s*auto/s);
+  assert.match(mobileBlock, /\.nav-list\s*\{[^}]*flex-wrap:\s*wrap/s);
+  assert.equal(/\.nav-list\s*\{[^}]*overflow-x:\s*auto/s.test(mobileBlock), false, 'mobile nav must not clip links inside a horizontal scroller');
 });
 
 test('responsive grid children can shrink instead of forcing horizontal page overflow', () => {
   assert.match(css, /\.hero-grid\s*>\s*\*,\s*\.profile-grid\s*>\s*\*,\s*\.inspector-grid\s*>\s*\*,\s*\.audit-layout\s*>\s*\*,\s*\.export-grid\s*>\s*\*\s*\{[^}]*min-width:\s*0/s);
 });
 
-test('project files contain no em dashes, en dashes, or emoji characters', () => {
+test('project text files contain no em dashes, en dashes, or emoji characters', () => {
   const dashPattern = /[\u2013\u2014]/;
   const emojiPattern = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
-  for (const file of projectFiles()) {
+  const binaryFilePattern = /\.(?:png|jpe?g|gif|webp|ico|icns|zip|gz|woff2?)$/i;
+  for (const file of projectFiles().filter((path) => !binaryFilePattern.test(path))) {
     const text = readFileSync(file, 'utf8');
     assert.equal(dashPattern.test(text), false, `dash violation in ${file}`);
     assert.equal(emojiPattern.test(text), false, `emoji violation in ${file}`);
@@ -255,5 +257,27 @@ test('application screens do not use eyebrow labels above headings', () => {
   for (const file of [join(rootDir, 'index.html'), join(rootDir, 'styles.css'), join(rootDir, 'src', 'app.js')]) {
     const text = readFileSync(file, 'utf8');
     assert.equal(/eyebrow/i.test(text), false, `eyebrow label remains in ${file}`);
+  }
+});
+
+test('page and section headings are not followed by tagline or helper lines', () => {
+  assert.equal(/<h1 id="hero-title">[^<]+<\/h1>\s*<p class="hero-lede">/.test(html), false, 'hero lede is still attached to the title');
+  const headingBlocks = [...html.matchAll(/<div class="section-heading">([\s\S]*?)<\/div>/g)];
+  assert.ok(headingBlocks.length >= 5);
+  for (const [block] of headingBlocks) {
+    assert.equal(/<h2[\s\S]*?<\/h2>\s*<p[\s>]/.test(block), false, `helper line remains in ${block.slice(0, 100)}`);
+  }
+});
+
+test('gallery screenshots are crisp PNG files at the committed dimensions', () => {
+  for (const [file, width, height] of [
+    ['preview-desktop.png', 1600, 1000],
+    ['preview-mobile.png', 780, 1688]
+  ]) {
+    const image = readFileSync(join(rootDir, 'docs', file));
+    assert.equal(image[0], 0x89, `${file} is not a PNG`);
+    assert.equal(image.subarray(1, 4).toString('ascii'), 'PNG');
+    assert.equal(image.readUInt32BE(16), width, `${file} width`);
+    assert.equal(image.readUInt32BE(20), height, `${file} height`);
   }
 });

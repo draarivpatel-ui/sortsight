@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#075b39">
@@ -50,7 +50,6 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">Know what contaminates the truck before the truck does.</h1>
-          <p class="hero-lede">SortSight turns confusing recycling rules into deterministic Recycle, Compost, Trash, and Drop-Off Hazard verdicts with plain-language reasons, contamination-risk scoring, and measurable bin purity.</p>
           <div class="hero-actions" aria-label="Primary actions">
             <button class="button button-primary" id="hero-demo-button" type="button">Run 30-second judge demo</button>
             <a class="button button-secondary" href="#inspector">Inspect an item</a>
@@ -61,6 +60,7 @@
             <li>Works offline after file download</li>
             <li>Exports include SHA-256 integrity checks</li>
           </ul>
+          <p class="hero-lede">SortSight turns confusing recycling rules into deterministic Recycle, Compost, Trash, and Drop-Off Hazard verdicts with plain-language reasons, contamination-risk scoring, and measurable bin purity.</p>
         </div>
         <div class="hero-panel" aria-label="Demonstration outcome preview">
           <div class="purity-preview purity-preview-bad">
@@ -81,7 +81,6 @@
       <div class="container">
         <div class="section-heading">
           <h2 id="profiles-title">See how the same item changes across rule profiles.</h2>
-          <p>Recycling is local. SortSight makes that visible without pretending one national rule exists.</p>
         </div>
 
         <div class="notice" role="note">
@@ -142,7 +141,6 @@
       <div class="container">
         <div class="section-heading">
           <h2 id="inspector-title">Inspect realistic household items or test a custom combination.</h2>
-          <p>Type to filter the catalog, select an item, then adjust material and contamination state for immediate deterministic feedback.</p>
         </div>
 
         <div class="inspector-grid">
@@ -202,7 +200,6 @@
       <div class="container">
         <div class="section-heading">
           <h2 id="demo-title">Saturday Morning Bin: 8 items, 3 hidden contaminants.</h2>
-          <p>The audit loads a realistic household cart, exposes what would reject the load, and lets you correct every contaminant with one click.</p>
         </div>
 
         <div class="demo-actions">
@@ -264,7 +261,6 @@
       <div class="container">
         <div class="section-heading">
           <h2 id="exports-title">Export checksummed briefs and shareable bookmarks.</h2>
-          <p>JSON, CSV, and Markdown outputs are generated locally. CSV cells are protected against spreadsheet formula injection.</p>
         </div>
 
         <div class="export-grid">
@@ -301,7 +297,6 @@
       <div class="container">
         <div class="section-heading">
           <h2 id="self-tests-title">Run the built-in deterministic self-test battery.</h2>
-          <p>The browser runs the same core checks as the Node test suite, including hash vectors, rule outcomes, audit math, CSV injection protection, and bookmark corruption detection.</p>
         </div>
         <div class="self-test-panel">
           <button class="button button-primary" id="run-self-tests" type="button">Run self-test battery</button>
