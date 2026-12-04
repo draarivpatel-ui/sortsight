@@ -12,14 +12,14 @@ Recycling contamination is expensive and counterproductive. A small number of in
 
 - Inspect 21 realistic household items, or test a custom item label with any supported material and contamination state.
 - Receive deterministic Recycle, Compost, Trash, or Drop-Off Hazard verdicts.
-- Read plain-language reasons, next actions, contamination risk from 0 to 100, and estimated load-rejection impact.
+- Read plain-language reasons, next actions, an illustrative contamination risk score from 0 to 100, and an illustrative load-rejection impact score.
 - Compare three clearly labeled illustrative municipal profiles:
   - Standard Single-Stream MRF
   - Strict Glass-Excluded Curbside
   - Campus or Dorm Zero-Waste
 - Run the one-click Saturday Morning Bin audit with 8 realistic grouped items and exactly 3 hidden contaminants.
 - Correct each contaminant with one click and watch purity move from 38 percent LOAD REJECTED to 100 percent CURBSIDE READY.
-- See live correctly sorted mass, contaminant mass, landfill diversion, and avoided CO2e estimates.
+- See live correctly sorted mass, contaminant mass, landfill diversion, and avoided CO2e estimates for the built-in example bin.
 - Export SHA-256 checksummed audit briefs in JSON, CSV, and Markdown.
 - Use CSV output protected against spreadsheet formula injection.
 - Create a checksum-checked `#ss=` URL bookmark that stores profile, inspector, and audit state locally in the fragment.
@@ -117,6 +117,12 @@ sortsight/
   tests/
     *.test.mjs            Node built-in test suite
 ```
+
+## How the scores work
+
+The contamination risk score (0 to 100) and the load-rejection impact score are heuristic outputs of the deterministic rule engine in `src/rules.js`. Each value is a fixed number assigned by rule, so the same item, contamination state, and profile always produce the same score. They are illustrative scores for comparing items, not measured probabilities or statistics.
+
+The Saturday Morning Bin is a built-in example with fixed item weights. Its purity, mass, landfill diversion, and avoided CO2e figures are arithmetic on those example weights, not measurements of a real bin.
 
 ## CO2e and diversion estimates
 

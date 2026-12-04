@@ -14,6 +14,7 @@ const license = readFileSync(new URL('../LICENSE', import.meta.url), 'utf8');
 function projectFiles(directory = rootDir) {
   const files = [];
   for (const entry of readdirSync(directory)) {
+    if (entry === '.git') continue;
     const path = join(directory, entry);
     if (statSync(path).isDirectory()) {
       files.push(...projectFiles(path));

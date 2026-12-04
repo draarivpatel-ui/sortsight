@@ -223,8 +223,8 @@ function renderVerdict() {
     actionList.append(item);
   }
 
-  const impactHeading = makeElement('h4', '', 'Estimated load-rejection impact');
-  const impactText = makeElement('p', '', `${evaluation.loadImpact.rejectionProbabilityPoints} probability points. ${evaluation.loadImpact.summary}`);
+  const impactHeading = makeElement('h4', '', 'Illustrative load-rejection impact');
+  const impactText = makeElement('p', '', `Impact score ${evaluation.loadImpact.rejectionProbabilityPoints}. This is an illustrative rule-engine score, not a measured probability. ${evaluation.loadImpact.summary}`);
   const ruleText = makeElement('p', 'form-note', `Rule basis: ${evaluation.ruleReference}`);
 
   details.append(whyHeading, whyList, actionHeading, actionList, impactHeading, impactText, ruleText);

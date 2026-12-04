@@ -19,8 +19,8 @@ SortSight is a zero-dependency web app that runs completely on the device.
    - Supports custom item labels, material selection, and contamination-state selection.
    - Produces deterministic Recycle, Compost, Trash, or Drop-Off Hazard verdicts.
    - Explains why in plain language.
-   - Scores contamination risk from 0 to 100.
-   - Estimates load-rejection impact in probability points.
+   - Scores contamination risk from 0 to 100 with an illustrative rule-engine score, not a measured statistic.
+   - Shows an illustrative load-rejection impact score on the same rule-engine basis.
 
 2. One-click Saturday Morning Bin audit
    - Loads 8 realistic grouped household items.
@@ -28,7 +28,7 @@ SortSight is a zero-dependency web app that runs completely on the device.
    - Reveals exactly 3 hidden contaminants: a greasy pizza box, tangled film, and bagged recyclables.
    - Provides one-click corrections for each contaminant.
    - Ends at exactly 100 percent purity with CURBSIDE READY status after all corrections.
-   - Updates correctly sorted mass, contaminant mass, landfill diversion, and avoided CO2e estimates live.
+   - Updates correctly sorted mass, contaminant mass, landfill diversion, and avoided CO2e estimates live. These figures are computed from the fixed example bin and illustrative factors, not measured from a real bin.
 
 3. Municipal rule-profile verifier
    - Standard Single-Stream MRF.
@@ -146,7 +146,7 @@ Click "Run self-test battery". Say: "The browser runs 23 deterministic checks, a
 
 ## AI-assistance disclosure
 
-AI-assisted coding tools, including Cognition Devin, were used as implementation assistants under human direction for this hackathon project. The application architecture, rule model, fixture design, tests, documentation, and submission copy were generated iteratively in the project workspace and should be reviewed by the human team before final submission. No external runtime package, template, or pre-existing application code is required or included.
+AI coding assistants were used as implementation assistants for this hackathon project. They helped generate and revise the application architecture, rule model, fixture design, tests, documentation, and submission copy iteratively in the project workspace. The app itself does not use AI at run time and does not call any remote service. Every verdict and score comes from the deterministic rule engine in `src/rules.js`, and every audit figure is computed locally. No external runtime package, template, or pre-existing application code is required or included.
 
 ## Municipal guidance disclosure
 

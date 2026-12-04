@@ -123,7 +123,7 @@
             <h3 id="comparison-title">Fast comparison</h3>
             <div class="table-wrap">
               <table id="profile-comparison">
-                <caption>Verdicts for four common items under each illustrative profile</caption>
+                <caption>Verdicts for four common items under each illustrative profile, each followed by its illustrative risk score</caption>
                 <thead>
                   <tr>
                     <th scope="col">Item</th>
@@ -194,7 +194,7 @@
                 <strong id="risk-value">Not scored</strong>
               </div>
               <meter id="risk-meter" min="0" max="100" low="30" high="60" optimum="10" value="0" aria-label="Contamination risk score">0</meter>
-              <p class="risk-caption">Risk means the estimated contamination danger if this item is placed in curbside recycling in its current state.</p>
+              <p class="risk-caption">An illustrative rule-engine score from 0 to 100 for the contamination danger if this item is placed in curbside recycling in its current state. It is not a measured statistic.</p>
             </div>
             <div id="verdict-details"></div>
           </article>
@@ -255,6 +255,7 @@
                 <dd id="co2e-metric">0 kg</dd>
               </div>
             </dl>
+            <p class="form-note">The Saturday Morning Bin is a built-in example with fixed item weights. Purity, diversion, and avoided CO2e are computed from those weights and illustrative factors, not measured from a real bin.</p>
             <div class="audit-log-wrap">
               <h4>Audit trail</h4>
               <ol class="audit-log" id="audit-log"></ol>
