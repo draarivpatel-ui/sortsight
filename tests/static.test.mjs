@@ -59,10 +59,12 @@ test('HTML has zero inline scripts, inline styles, and inline event handlers', (
 
 // The only absolute URLs allowed in the page shell are the two first-party social preview image tags.
 const socialImageTags = /<meta (?:property="og:image"|name="twitter:image") content="https:\/\/aariv\.xyz\/sortsight\/docs\/preview-desktop\.png">/g;
+const firstPartyUrlTags = /<meta property="og:url" content="https:\/\/aariv\.xyz\/sortsight\/">|<link rel="canonical" href="https:\/\/aariv\.xyz\/sortsight\/" \/>/g;
 
 test('HTML has no external network asset or CDN reference', () => {
   assert.equal((html.match(socialImageTags) || []).length, 2, 'social image tags must use the first-party preview PNG');
-  assert.equal(/(?:src|href|content)=["'](?:https?:)?\/\//i.test(html.replace(socialImageTags, '')), false);
+  assert.equal((html.match(/<link rel="canonical" href="https:\/\/aariv\.xyz\/sortsight\/" \/>/g) || []).length, 1, 'canonical link must use the first-party page URL');
+  assert.equal(/(?:src|href|content)=["'](?:https?:)?\/\//i.test(html.replace(socialImageTags, '').replace(firstPartyUrlTags, '')), false);
   assert.equal(/cdn\.|unpkg|jsdelivr|googleapis|cloudflare/i.test(html), false);
 });
 
